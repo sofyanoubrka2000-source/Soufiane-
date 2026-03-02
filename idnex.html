@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofyane - Digital Universe</title>
+    <style>
+        /* ستايل الـ Intro */
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #0a0e17; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #intro-screen { position: fixed; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; z-index: 100; transition: opacity 0.8s ease; }
+        .intro-container { text-align: center; color: white; }
+        .robot-icon { width: 120px; height: 120px; background-color: #00d2ff; border-radius: 50%; margin: 0 auto 20px; box-shadow: 0 0 20px #00d2ff; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .enter-btn { background: transparent; border: 2px solid #00d2ff; color: #00d2ff; padding: 12px 35px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 18px; transition: 0.3s; }
+        .enter-btn:hover { background: #00d2ff; color: #0a0e17; box-shadow: 0 0 20px #00d2ff; }
+
+        /* ستايل الموقع الرئيسي (مخفي فالأول) */
+        #main-site { display: none; width: 100%; height: 100vh; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.8s ease; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 85%; max-width: 350px; color: #333; }
+        input { width: 100%; padding: 12px; border: 2px solid #dfe6e9; border-radius: 10px; margin-bottom: 15px; box-sizing: border-box; }
+        .send-btn { background-color: #0984e3; color: white; border: none; padding: 12px; border-radius: 10px; width: 100%; font-weight: bold; cursor: pointer; }
+        #status { margin-top: 15px; font-weight: bold; color: #00b894; }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-container">
+            <div class="robot-icon"></div> <h2 id="typing-text"></h2>
+            <button class="enter-btn" onclick="enterSite()">دخول</button>
+        </div>
+    </div>
+
+    <div id="main-site">
+        <div class="card">
+            <h1>Sofyane AI 🤖</h1>
+            <p>مرحبا بيك فالموقع ديالي التفاعلي</p>
+            <form id="my-form" action="https://formspree.io/f/mqedovdk" method="POST">
+                <input type="text" name="message" placeholder="اكتب أي كلمة..." required>
+                <button type="submit" class="send-btn">إرسال</button>
+                <p id="status"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // تأثير الكتابة
+        const text = "مرحبا.. نتا دبا فموقع سفيان.. عالم من الخيال الرقمي.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // وظيفة زر الدخول
+        function enterSite() {
+            const intro = document.getElementById('intro-screen');
+            const site = document.getElementById('main-site');
+            
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                site.style.display = 'flex';
+                setTimeout(() => { site.style.opacity = '1'; }, 50);
+            }, 800);
+        }
+
+        // كود الإرسال للجيمايل
+        var form = document.getElementById("my-form");
+        form.addEventListener("submit", function(ev) {
+            ev.preventDefault();
+            var status = document.getElementById("status");
+            var data = new FormData(ev.target);
+            fetch(ev.target.action, {
+                method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    status.innerHTML = "سفيان كيقول ليك: وصلات بنجاح! ✅";
+                    form.reset();
+                } else { status.innerHTML = "خطأ فـ الإرسال!"; }
+            });
+        });
+    </script>
+</body>
+</html>
